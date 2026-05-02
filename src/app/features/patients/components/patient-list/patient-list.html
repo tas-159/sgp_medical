@@ -1,0 +1,30 @@
+<div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2 style="margin: 0; color: #2c3e50;">Liste des Patients</h2>
+    <a routerLink="/patients/nouveau" style="background: #27ae60; color: white; padding: 0.8rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: bold;">+ Nouveau Dossier</a>
+  </div>
+
+  <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background: #f8f9fa; border-bottom: 2px solid #e9ecef;">
+        <th style="padding: 1rem; text-align: left;">ID (INS)</th>
+        <th style="padding: 1rem; text-align: left;">Nom</th>
+        <th style="padding: 1rem; text-align: left;">Tri</th>
+        <th style="padding: 1rem; text-align: center;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of patients" style="border-bottom: 1px solid #e9ecef; transition: background 0.2s;">
+        <td style="padding: 1rem; font-family: monospace;">{{ p.ins }}</td>
+        <td style="padding: 1rem; font-weight: 500;">{{ p.nom | uppercase }} {{ p.prenom }}</td>
+        <td style="padding: 1rem;">
+          <span style="padding: 5px 10px; border-radius: 20px; font-size: 0.85rem; background: #eee;">{{ p.niveauUrgence }}</span>
+        </td>
+        <td style="padding: 1rem; text-align: center;">
+          <a [routerLink]="['/patients', p.id]" style="background: #3498db; color: white; padding: 5px 10px; border-radius: 4px; text-decoration: none; margin-right: 5px;">Ouvrir</a>
+          <a [routerLink]="['/patients', p.id, 'modifier']" style="background: #f39c12; color: white; padding: 5px 10px; border-radius: 4px; text-decoration: none;">Editer</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

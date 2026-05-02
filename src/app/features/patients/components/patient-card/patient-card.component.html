@@ -1,0 +1,37 @@
+<div class="patient-card" *ngIf="patient">
+  <div class="card-header">
+    <div class="avatar">{{ initiales }}</div>
+    <div class="patient-info">
+      <h3>{{ patient.nom | uppercase }} {{ patient.prenom }}</h3>
+      <p class="age-info">{{ age }} ans</p>
+    </div>
+    
+    <div class="badges">
+      <span *ngIf="patient.allergies && patient.allergies.length > 0" class="allergie-icon" [title]="patient.allergies.length + ' allergie(s) connue(s)'">
+        ⚠️
+      </span>
+      <span *ngIf="patient.niveauUrgence" class="badge-urgence" [ngClass]="'badge-' + patient.niveauUrgence">
+        Tri : {{ patient.niveauUrgence | uppercase }}
+      </span>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="data-container">
+      <span class="label">INS:</span>
+      <span *ngIf="showSensitiveData" class="data-value">{{ patient.ins }}</span>
+      <span *ngIf="!showSensitiveData" class="data-value donnee-masquee" title="Donnée sensible masquée">*** *** ***</span>
+    </div>
+    <div class="data-container">
+      <span class="label">Statut:</span>
+      <span class="data-value">{{ patient.statut | titlecase }}</span>
+    </div>
+  </div>
+
+  <div class="card-actions">
+    <button class="btn-primary" (click)="voirDossier()">Voir dossier</button>
+    <button class="btn-danger" (click)="signalerUrgence('Urgence vitale détectée - Dégradation (motif-par-defaut)')">
+      URGENCE
+    </button>
+  </div>
+</div>

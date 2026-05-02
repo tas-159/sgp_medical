@@ -1,0 +1,151 @@
+:host {
+  --color-urgence-rouge: #e53935;
+  --color-urgence-orange: #fb8c00;
+  --color-urgence-jaune: #fbc02d;
+  --color-urgence-vert: #43a047;
+  --color-text-dark: #2c3e50;
+  --color-text-muted: #7f8c8d;
+  --color-bg-card: #ffffff;
+  --color-border: #ecf0f1;
+  
+  display: block;
+  margin-bottom: 20px;
+}
+
+.patient-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.08);
+  }
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 15px;
+
+  .avatar {
+    width: 50px;
+    height: 50px;
+    background: #ecf0f1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    font-size: 1.25rem;
+    margin-right: 15px;
+  }
+
+  .patient-info {
+    flex-grow: 1;
+
+    h3 {
+      margin: 0 0 4px 0;
+      font-size: 1.3rem;
+      color: var(--color-text-dark);
+      font-family: inherit;
+    }
+
+    .age-info {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+    }
+  }
+
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .allergie-icon {
+      cursor: help;
+      font-size: 1.3rem;
+    }
+
+    .badge-urgence {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: white;
+
+      &.badge-rouge { background-color: var(--color-urgence-rouge); }
+      &.badge-orange { background-color: var(--color-urgence-orange); }
+      &.badge-jaune { background-color: var(--color-urgence-jaune); color: #333; }
+      &.badge-vert { background-color: var(--color-urgence-vert); }
+    }
+  }
+}
+
+.card-body {
+  margin-bottom: 20px;
+  
+  .data-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+
+    .label {
+      font-weight: 600;
+      color: var(--color-text-muted);
+      width: 70px;
+      font-size: 0.9rem;
+    }
+
+    .data-value {
+      color: var(--color-text-dark);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .donnee-masquee {
+      opacity: 0.5;
+      cursor: not-allowed;
+      letter-spacing: 2px;
+      color: #95a5a6;
+    }
+  }
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+
+  button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &.btn-primary {
+      background-color: #3498db;
+      color: white;
+      flex-grow: 1;
+      
+      &:hover { background-color: #2980b9; }
+    }
+
+    &.btn-danger {
+      background-color: var(--color-urgence-rouge);
+      color: white;
+
+      &:hover { background-color: #c0392b; }
+    }
+  }
+}

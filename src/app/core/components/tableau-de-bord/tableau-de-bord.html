@@ -1,0 +1,188 @@
+<div class="dashboard">
+
+  <!-- ══════════════════ HERO HEADER ══════════════════════════ -->
+  <header class="dashboard-header">
+    <div class="header-left">
+      <div class="pulse-dot"></div>
+      <div>
+        <h1 class="brand">SGP <span class="accent">Medical</span></h1>
+        <p class="brand-sub">Système de Gestion des Patients — Tableau de Bord</p>
+      </div>
+    </div>
+    <div class="header-center">
+      <div class="clock-display">
+        <span class="time">{{ heureActuelle }}</span>
+        <span class="date">{{ dateActuelle }}</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="toggle-sensitive" (click)="showSensitive = !showSensitive"
+        [class.active]="showSensitive">
+        <span class="toggle-icon">{{ showSensitive ? '👁️' : '🔒' }}</span>
+        <span>{{ showSensitive ? 'Mode Médecin' : 'Mode Restreint' }}</span>
+      </button>
+      <a routerLink="/patients/nouveau" class="btn-new-patient">
+        + Nouveau Dossier
+      </a>
+    </div>
+  </header>
+
+  <!-- ══════════════════ STAT CARDS ══════════════════════════ -->
+  <section class="stats-grid">
+    <div class="stat-card" (click)="setFilter('tous')" [class.is-active]="activeFilter === 'tous'">
+      <div class="stat-icon">🏥</div>
+      <div class="stat-body">
+        <div class="stat-value">{{ stats.total }}</div>
+        <div class="stat-label">Total Patients</div>
+      </div>
+      <div class="stat-bar" style="background: var(--color-accent)"></div>
+    </div>
+
+    <div class="stat-card stat-rouge" (click)="setFilter('rouge')" [class.is-active]="activeFilter === 'rouge'">
+      <div class="stat-icon">🔴</div>
+      <div class="stat-body">
+        <div class="stat-value">{{ stats.rouge }}</div>
+        <div class="stat-label">Urgences Critiques</div>
+      </div>
+      <div class="stat-bar" style="background: var(--ccmu-rouge)"></div>
+    </div>
+
+    <div class="stat-card stat-orange" (click)="setFilter('orange')" [class.is-active]="activeFilter === 'orange'">
+      <div class="stat-icon">🟠</div>
+      <div class="stat-body">
+        <div class="stat-value">{{ stats.orange }}</div>
+        <div class="stat-label">Urgences Modérées</div>
+      </div>
+      <div class="stat-bar" style="background: var(--ccmu-orange)"></div>
+    </div>
+
+    <div class="stat-card stat-jaune" (click)="setFilter('jaune')" [class.is-active]="activeFilter === 'jaune'">
+      <div class="stat-icon">🟡</div>
+      <div class="stat-body">
+        <div class="stat-value">{{ stats.jaune }}</div>
+        <div class="stat-label">Surveillance</div>
+      </div>
+      <div class="stat-bar" style="background: var(--ccmu-jaune)"></div>
+    </div>
+
+    <div class="stat-card stat-vert" (click)="setFilter('vert')" [class.is-active]="activeFilter === 'vert'">
+      <div class="stat-icon">🟢</div>
+      <div class="stat-body">
+        <div class="stat-value">{{ stats.vert }}</div>
+        <div class="stat-label">Stables</div>
+      </div>
+      <div class="stat-bar" style="background: var(--ccmu-vert)"></div>
+    </div>
+
+    <div class="stat-card stat-allergie">
+      <div class="stat-icon">⚠️</div>
+      <div class="stat-body">
+        <div class="stat-value">{{ stats.avecAllergies }}</div>
+        <div class="stat-label">Allergies Connues</div>
+      </div>
+      <div class="stat-bar" style="background: #a855f7"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FILTER BAR ══════════════════════════ -->
+  <div class="filter-bar">
+    <span class="filter-label">Filtrer par triage :</span>
+    <button class="filter-btn" [class.active]="activeFilter === 'tous'" (click)="setFilter('tous')">Tous ({{ stats.total }})</button>
+    <button class="filter-btn rouge" [class.active]="activeFilter === 'rouge'" (click)="setFilter('rouge')">● Rouge ({{ stats.rouge }})</button>
+    <button class="filter-btn orange" [class.active]="activeFilter === 'orange'" (click)="setFilter('orange')">● Orange ({{ stats.orange }})</button>
+    <button class="filter-btn jaune" [class.active]="activeFilter === 'jaune'" (click)="setFilter('jaune')">● Jaune ({{ stats.jaune }})</button>
+    <button class="filter-btn vert" [class.active]="activeFilter === 'vert'" (click)="setFilter('vert')">● Vert ({{ stats.vert }})</button>
+    <span class="filter-result">{{ patientsFiltres.length }} dossier(s) affiché(s)</span>
+  </div>
+
+  <!-- ══════════════════ MAIN CONTENT ═════════════════════════ -->
+  <div class="content-layout" [class.detail-open]="selectedPatient">
+
+    <!-- Patient Grid -->
+    <section class="patient-grid">
+      <div *ngIf="patientsFiltres.length === 0" class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <p>Aucun patient pour ce filtre.</p>
+        <button (click)="setFilter('tous')">Tout afficher</button>
+      </div>
+
+      <div *ngFor="let p of patientsFiltres; let i = index"
+           class="card-wrapper"
+           [style.animation-delay]="(i * 60) + 'ms'">
+        <app-patient-card
+          [patient]="p"
+          [showSensitiveData]="showSensitive"
+          (patientSelected)="onPatientSelected($event)"
+          (urgenceSignalee)="onUrgenceSignalee($event)">
+        </app-patient-card>
+      </div>
+    </section>
+
+    <!-- Detail Side Panel -->
+    <aside class="detail-panel" *ngIf="selectedPatient">
+      <button class="close-panel" (click)="closeDetailPanel()">✕ Fermer</button>
+
+      <div class="panel-avatar">{{ (selectedPatient.prenom[0] || '') + (selectedPatient.nom[0] || '') | uppercase }}</div>
+
+      <h2 class="panel-name">{{ selectedPatient.nom | uppercase }}, {{ selectedPatient.prenom }}</h2>
+      <div class="panel-badge" [class]="getTriageClass(selectedPatient.niveauUrgence)">
+        Triage : {{ selectedPatient.niveauUrgence | uppercase }}
+      </div>
+
+      <dl class="panel-details">
+        <dt>INS</dt>
+        <dd>{{ showSensitive ? selectedPatient.ins : '* ** ** ** *** *** **' }}</dd>
+        <dt>Sexe</dt>
+        <dd>{{ selectedPatient.sexe === 'M' ? 'Masculin' : 'Féminin' }}</dd>
+        <dt>Statut</dt>
+        <dd>{{ selectedPatient.statut | titlecase }}</dd>
+        <dt>Téléphone</dt>
+        <dd>{{ showSensitive ? selectedPatient.telephone : '** ** ** ** **' }}</dd>
+        <dt>Ville</dt>
+        <dd>{{ selectedPatient.adresse?.ville || 'N/R' }}</dd>
+      </dl>
+
+      <div *ngIf="selectedPatient.dernieresConstantes" class="panel-vitals">
+        <h4>⚕️ Dernières Constantes</h4>
+        <div class="vitals-grid">
+          <div class="vital-item">
+            <span class="vital-val">{{ selectedPatient.dernieresConstantes.tensionSystolique }}/{{ selectedPatient.dernieresConstantes.tensionDiastolique }}</span>
+            <span class="vital-label">Tension mmHg</span>
+          </div>
+          <div class="vital-item">
+            <span class="vital-val">{{ selectedPatient.dernieresConstantes.frequenceCardiaque }}</span>
+            <span class="vital-label">BPM</span>
+          </div>
+          <div class="vital-item" [class.alert]="selectedPatient.dernieresConstantes.saturationO2 < 95">
+            <span class="vital-val">{{ selectedPatient.dernieresConstantes.saturationO2 }}%</span>
+            <span class="vital-label">SpO₂</span>
+          </div>
+          <div class="vital-item">
+            <span class="vital-val">{{ selectedPatient.dernieresConstantes.temperature }}°C</span>
+            <span class="vital-label">Temp.</span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="selectedPatient.allergies && selectedPatient.allergies.length > 0" class="panel-allergies">
+        <h4>⚠️ Allergies</h4>
+        <div *ngFor="let alg of selectedPatient.allergies" class="allergy-tag" [class.severe]="alg.severite === 'severe'">
+          {{ alg.substance }} — <em>{{ alg.severite }}</em>
+        </div>
+      </div>
+
+      <div *ngIf="selectedPatient.antecedents && selectedPatient.antecedents.length > 0" class="panel-antecedents">
+        <h4>📋 Antécédents</h4>
+        <ul>
+          <li *ngFor="let ant of selectedPatient.antecedents">{{ ant }}</li>
+        </ul>
+      </div>
+
+      <div class="panel-actions">
+        <a [routerLink]="['/patients', selectedPatient.id]" class="panel-btn primary">Ouvrir Dossier</a>
+        <a [routerLink]="['/patients', selectedPatient.id, 'modifier']" class="panel-btn secondary">Modifier</a>
+      </div>
+    </aside>
+  </div>
+
+</div>

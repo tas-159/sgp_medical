@@ -1,0 +1,26 @@
+<div class="app-shell">
+  <!-- Top Nav Bar -->
+  <nav class="top-nav">
+    <a class="nav-brand" routerLink="/tableau-de-bord">
+      <span class="nav-logo">⚕️</span>
+      <span>SGP <strong>Medical</strong></span>
+    </a>
+
+    <div class="nav-links">
+      <a class="nav-link" routerLink="/tableau-de-bord" routerLinkActive="active">Tableau de bord</a>
+      <a class="nav-link" routerLink="/patients" routerLinkActive="active">Patients</a>
+    </div>
+
+    <div class="nav-right">
+      <span class="nav-role">{{ authService.getRole() | uppercase }}</span>
+      <button class="nav-btn" (click)="authService.toggleAuth()">
+        {{ authService.isAuthenticated() ? '🔓 Déconnecter' : '🔑 Connecter' }}
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <main class="app-main">
+    <router-outlet></router-outlet>
+  </main>
+</div>

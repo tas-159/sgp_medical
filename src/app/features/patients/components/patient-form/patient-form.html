@@ -1,0 +1,192 @@
+<div class="form-container">
+  <h2>{{ modeEdition ? '✏️ Modifier le Dossier Patient' : '✨ Nouveau Dossier Patient' }}</h2>
+
+  <form [formGroup]="patientForm" (ngSubmit)="onSoumettre()" novalidate class="patient-form">
+
+    <!-- ══════════════════════ IDENTITÉ ══════════════════════ -->
+    <fieldset formGroupName="identite" class="form-section">
+      <legend>👤 Identité Complète</legend>
+
+      <div class="grid-2">
+        <label>
+          Nom *
+          <input type="text" formControlName="nom" placeholder="Dupont">
+          <span class="error"
+            *ngIf="patientForm.get('identite.nom')?.invalid && patientForm.get('identite.nom')?.touched">
+            Nom requis (min 2 car., lettres uniquement).
+          </span>
+        </label>
+
+        <label>
+          Prénom *
+          <input type="text" formControlName="prenom" placeholder="Jean">
+          <span class="error"
+            *ngIf="patientForm.get('identite.prenom')?.invalid && patientForm.get('identite.prenom')?.touched">
+            Prénom requis (min 2 car.).
+          </span>
+        </label>
+      </div>
+
+      <div class="grid-3">
+        <label>
+          Sexe *
+          <select formControlName="sexe">
+            <option value="">-- Choisir --</option>
+            <option value="M">Masculin</option>
+            <option value="F">Féminin</option>
+            <option value="I">Indéterminé</option>
+            <option value="U">Inconnu</option>
+          </select>
+          <span class="error"
+            *ngIf="patientForm.get('identite.sexe')?.invalid && patientForm.get('identite.sexe')?.touched">
+            Requis.
+          </span>
+        </label>
+
+        <label>
+          Date de Naissance *
+          <input type="date" formControlName="dateNaissance">
+          <span class="error"
+            *ngIf="patientForm.get('identite.dateNaissance')?.hasError('required') && patientForm.get('identite.dateNaissance')?.touched">
+            Requis.
+          </span>
+          <span class="error"
+            *ngIf="patientForm.get('identite.dateNaissance')?.hasError('dateFuture') && patientForm.get('identite.dateNaissance')?.touched">
+            ⚠️ La date doit être dans le passé.
+          </span>
+        </label>
+
+        <label>
+          INS * <span class="hint">(13 chiffres)</span>
+          <input type="text" formControlName="ins" placeholder="1850612075047">
+          <span class="error"
+            *ngIf="patientForm.get('identite.ins')?.invalid && patientForm.get('identite.ins')?.touched">
+            INS invalide (13 chiffres, commence par 1 ou 2).
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- ══════════════════════ COORDONNÉES + ADRESSE ══════════════════════ -->
+    <div class="grid-2 sections">
+      <fieldset formGroupName="coordonnees" class="form-section">
+        <legend>📞 Coordonnées</legend>
+
+        <label>
+          Téléphone *
+          <input type="tel" formControlName="telephone" placeholder="06 12 34 56 78">
+          <span class="error"
+            *ngIf="patientForm.get('coordonnees.telephone')?.invalid && patientForm.get('coordonnees.telephone')?.touched">
+            Format invalide (ex: 0612345678).
+          </span>
+        </label>
+
+        <label style="margin-top: 1rem;">
+          Email
+          <input type="email" formControlName="email" placeholder="jean.dupont@email.fr">
+          <span class="error"
+            *ngIf="patientForm.get('coordonnees.email')?.invalid && patientForm.get('coordonnees.email')?.touched">
+            Format email invalide.
+          </span>
+        </label>
+      </fieldset>
+
+      <fieldset formGroupName="adresse" class="form-section">
+        <legend>🏠 Adresse postale</legend>
+
+        <label>
+          Rue / Avenue *
+          <input type="text" formControlName="ligne1" placeholder="12 rue de la Paix">
+        </label>
+        <label style="margin-top: 0.8rem;">
+          Complément
+          <input type="text" formControlName="ligne2" placeholder="Bâtiment B, Apt 12">
+        </label>
+
+        <div class="grid-2" style="margin-top: 0.8rem;">
+          <label>
+            Code Postal *
+            <input type="text" formControlName="codePostal" placeholder="75001">
+            <span class="error"
+              *ngIf="patientForm.get('adresse.codePostal')?.invalid && patientForm.get('adresse.codePostal')?.touched">
+              5 chiffres requis.
+            </span>
+          </label>
+          <label>
+            Ville *
+            <input type="text" formControlName="ville" placeholder="Paris">
+          </label>
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- ══════════════════════ MÉDICAL + FORM ARRAYS ══════════════════════ -->
+    <fieldset formGroupName="medical" class="form-section">
+      <legend>⚕️ Dossier Médical</legend>
+
+      <div class="grid-2">
+        <label>
+          Groupe Sanguin
+          <select formControlName="groupeSanguin">
+            <option value="">Inconnu</option>
+            <option value="A+">A+</option><option value="A-">A-</option>
+            <option value="B+">B+</option><option value="B-">B-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            <option value="O+">O+</option><option value="O-">O-</option>
+          </select>
+        </label>
+        <label>
+          ID Médecin Traitant *
+          <input type="text" formControlName="medecinTraitantId" placeholder="DR-024">
+          <span class="error"
+            *ngIf="patientForm.get('medical.medecinTraitantId')?.invalid && patientForm.get('medical.medecinTraitantId')?.touched">
+            Requis.
+          </span>
+        </label>
+      </div>
+
+      <!-- FormArray: Antécédents -->
+      <div class="arrays-container" style="margin-top: 1.5rem;">
+        <div class="array-group" formArrayName="antecedents">
+          <div class="array-header">
+            <h4>📋 Antécédents Médicaux</h4>
+            <button type="button" class="btn-add" (click)="ajouterAntecedent()">+ Ajouter</button>
+          </div>
+          <div *ngIf="antecedents.controls.length === 0" class="empty-state">Aucun antécédent déclaré.</div>
+          <div *ngFor="let ant of antecedents.controls; let i = index" class="array-item">
+            <input type="text" [formControlName]="i" placeholder="Ex: Diabète T2, Asthme...">
+            <button type="button" class="btn-del" (click)="supprimerAntecedent(i)" title="Supprimer">✕</button>
+          </div>
+        </div>
+
+        <!-- FormArray: Allergies -->
+        <div class="array-group" formArrayName="allergies">
+          <div class="array-header">
+            <h4>⚠️ Registre des Allergies</h4>
+            <button type="button" class="btn-add" (click)="ajouterAllergie()">+ Ajouter</button>
+          </div>
+          <div *ngIf="allergies.controls.length === 0" class="empty-state">Aucune allergie déclarée.</div>
+          <div *ngFor="let alGroup of allergies.controls; let j = index" [formGroupName]="j" class="array-item complex-item">
+            <input type="text" formControlName="substance" placeholder="Substance *">
+            <input type="text" formControlName="reaction" placeholder="Réaction observée *">
+            <select formControlName="severite">
+              <option value="legere">Légère</option>
+              <option value="moderee">Modérée</option>
+              <option value="severe">Sévère !</option>
+            </select>
+            <button type="button" class="btn-del" (click)="supprimerAllergie(j)" title="Supprimer">✕</button>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ══════════════════════ ACTIONS ══════════════════════ -->
+    <div class="actions">
+      <a routerLink="/patients" class="btn-secondary">Annuler</a>
+      <button type="submit" class="btn-primary" [disabled]="patientForm.invalid">
+        {{ modeEdition ? '💾 Mettre à jour le dossier' : '✅ Créer le dossier patient' }}
+      </button>
+    </div>
+
+  </form>
+</div>

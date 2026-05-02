@@ -1,0 +1,16 @@
+<h1>Dossier Patient: {{ patientId }}</h1>
+
+<div style="margin-bottom: 20px;">
+  <button (click)="changerOnglet('dossier')" [style.fontWeight]="ongletActif === 'dossier' ? 'bold' : 'normal'">Dossier</button>
+  <button (click)="changerOnglet('consultations')" [style.fontWeight]="ongletActif === 'consultations' ? 'bold' : 'normal'">Consultations</button>
+  <button (click)="changerOnglet('ordonnances')" [style.fontWeight]="ongletActif === 'ordonnances' ? 'bold' : 'normal'">Ordonnances</button>
+</div>
+
+<div *ngIf="ongletActif === 'dossier'">Vue Dossier Médical</div>
+<div *ngIf="ongletActif === 'consultations'">Vue Historique Consultations</div>
+<div *ngIf="ongletActif === 'ordonnances'">Vue Ordonnances Actives</div>
+
+<br><br>
+<button (click)="changerOnglet('inconnu')">Lien cassé (pour tester onglet)</button>
+<br>
+<a routerLink="/patients">Retour à la liste</a>
